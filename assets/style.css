@@ -1820,3 +1820,10 @@ h3 { font-size: 22px; }
 
 /* tekst pomocniczy pod formularzem */
 .formularz .zapas { font-size: 15px; }
+
+/* akapity wprowadzające — nieco cięższe od tekstu podstawowego */
+.lead,
+.duzy {
+  font-weight: 400;
+  color: #2c312f;
+}
