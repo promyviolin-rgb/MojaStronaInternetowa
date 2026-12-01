@@ -147,6 +147,22 @@
 </script>
 <script>
 (function () {
+  function pokazPotwierdzenie(formularz, tekst) {
+    var box = document.createElement('div');
+    box.className = 'formularz-ok';
+    box.setAttribute('role', 'status');
+    box.innerHTML =
+      '<svg viewBox="0 0 32 32" aria-hidden="true" width="44" height="44">' +
+      '<circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1"/>' +
+      '<path d="M9 16.5 L14 21 L23 11" fill="none" stroke="currentColor" stroke-width="1.6" ' +
+      'stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<p class="formularz-ok-tekst"></p>';
+    box.querySelector('.formularz-ok-tekst').textContent = tekst;
+    formularz.innerHTML = '';
+    formularz.appendChild(box);
+    formularz.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
   var formularze = document.querySelectorAll('.formularz');
   Array.prototype.forEach.call(formularze, function (f) {
     f.addEventListener('submit', function (e) {
@@ -166,8 +182,7 @@
         .then(function (odp) { return odp.json().then(function (d) { return { ok: odp.ok, d: d }; }); })
         .then(function (w) {
           if (w.ok && (w.d.success === 'true' || w.d.success === true)) {
-            status.textContent = f.getAttribute('data-ok');
-            f.reset();
+            pokazPotwierdzenie(f, f.getAttribute('data-ok'));
           } else {
             throw new Error((w.d && w.d.message) || 'error');
           }
@@ -176,10 +191,7 @@
           // zapas: otwieramy program pocztowy z gotową wiadomością
           var dane = new FormData(f);
           var temat = f.getAttribute('data-tytul') || '';
-          var tresc = (dane.get('name') || '') + '
-' + (dane.get('email') || '') + '
-
-' + (dane.get('message') || '');
+          var tresc = (dane.get('name') || '') + '\n' + (dane.get('email') || '') + '\n\n' + (dane.get('message') || '');
           status.textContent = f.getAttribute('data-awaria');
           window.location.href = 'mailto:mstrzelecki7@gmail.com'
             + '?subject=' + encodeURIComponent(temat)

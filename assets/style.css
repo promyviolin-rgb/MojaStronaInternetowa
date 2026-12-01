@@ -1743,3 +1743,31 @@ body.menu-otwarte { overflow: hidden; }
   .menu-przycisk { display: flex; }
   .naglowek-w { flex-wrap: nowrap; }
 }
+
+/* potwierdzenie wysłania formularza */
+.formularz-ok {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 56px 24px;
+  border: 1px solid var(--linia);
+  background: var(--tlo-alt);
+  color: var(--zielen);
+  text-align: center;
+  animation: ok-wejscie 0.6s ease both;
+}
+.formularz-ok svg { color: var(--zielen); }
+.formularz-ok-tekst {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.3;
+  color: var(--atrament);
+  max-width: 22ch;
+}
+@keyframes ok-wejscie {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
