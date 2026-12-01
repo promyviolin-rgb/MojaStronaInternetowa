@@ -1827,3 +1827,9 @@ h3 { font-size: 22px; }
   font-weight: 400;
   color: #2c312f;
 }
+
+/* mocniejszy kontrast akapitów wprowadzających */
+.lead,
+.duzy {
+  font-weight: 500;
+}
