@@ -37,8 +37,32 @@
         <a href="/contact/">Contact</a>
     </nav>
     <div class="jezyki"><a href="/cv/" aria-current="true">EN</a><span>·</span><a href="/de/lebenslauf/">DE</a><span>·</span><a href="/pl/cv/">PL</a></div>
+    <button class="menu-przycisk" aria-expanded="false" aria-controls="menu-mobilne" aria-label="Menu">
+      <span></span><span></span>
+    </button>
   </div>
+
 </header>
+
+  <div class="menu-panel" id="menu-mobilne" aria-hidden="true">
+    <div class="menu-panel-gora">
+      <span class="menu-panel-znak">Maciej Strzelecki</span>
+      <button class="menu-zamknij" aria-label="Close">×</button>
+    </div>
+    <nav class="menu-panel-nav">
+      <a href="/biography/"><span>Biography</span></a>
+      <a href="/concerts/"><span>Concerts</span></a>
+      <a href="/ensembles/"><span>Ensembles</span></a>
+      <a href="/teaching/"><span>Teaching</span></a>
+      <a href="/media/"><span>Media</span></a>
+      <a href="/contact/"><span>Contact</span></a>
+    </nav>
+    <div class="menu-panel-dol">
+      <div class="menu-panel-jezyki"><a href="/cv/" aria-current="true">EN</a><span>·</span><a href="/de/lebenslauf/">DE</a><span>·</span><a href="/pl/cv/">PL</a></div>
+      <p class="menu-panel-rola">Violinist · Violist · Pedagogue</p>
+    </div>
+  </div>
+
 
 <main>
 
@@ -241,6 +265,35 @@
   var pt = document.querySelector('[data-pole="tytul"]');
   if (pm) pm.textContent = k.miejsce;
   if (pt) pt.textContent = dane.prefix + ' ' + k.tytul;
+})();
+</script>
+<script>
+(function () {
+  var przycisk = document.querySelector('.menu-przycisk');
+  var panel = document.getElementById('menu-mobilne');
+  var zamknij = document.querySelector('.menu-zamknij');
+  if (!przycisk || !panel) return;
+
+  function otworz() {
+    document.body.classList.add('menu-otwarte');
+    panel.setAttribute('aria-hidden', 'false');
+    przycisk.setAttribute('aria-expanded', 'true');
+  }
+  function zamknijMenu() {
+    document.body.classList.remove('menu-otwarte');
+    panel.setAttribute('aria-hidden', 'true');
+    przycisk.setAttribute('aria-expanded', 'false');
+  }
+  przycisk.addEventListener('click', function () {
+    document.body.classList.contains('menu-otwarte') ? zamknijMenu() : otworz();
+  });
+  if (zamknij) zamknij.addEventListener('click', zamknijMenu);
+  Array.prototype.forEach.call(panel.querySelectorAll('a'), function (a) {
+    a.addEventListener('click', zamknijMenu);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') zamknijMenu();
+  });
 })();
 </script>
 </body>
