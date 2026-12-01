@@ -1800,3 +1800,23 @@ h3 { font-size: 22px; }
 .wydarzenie h3 { font-size: 22px; }
 .karta h3 { font-size: 22px; }
 .projekt h3, .wideo-tytul { font-size: 22px; }
+
+/* ---------------------------------------------------------------- nagłówek: mocniejszy */
+
+.znak-nazwa { font-weight: 500; }
+.znak-rola { font-weight: 500; color: #4a5350; }
+
+.nav { font-weight: 500; letter-spacing: 0.13em; }
+.nav a { color: #3c4441; }
+.nav a:hover { color: var(--atrament); }
+.nav a[aria-current='page'] { color: var(--atrament); font-weight: 600; }
+
+.jezyki { font-weight: 500; }
+.jezyki a { color: #4a5350; }
+.jezyki a[aria-current='true'] { color: var(--atrament); font-weight: 700; }
+
+.menu-panel-nav a { font-weight: 400; }
+.menu-panel-jezyki { font-weight: 500; }
+
+/* tekst pomocniczy pod formularzem */
+.formularz .zapas { font-size: 15px; }
