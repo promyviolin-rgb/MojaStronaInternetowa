@@ -1848,3 +1848,20 @@ h3 { font-size: 22px; }
   .naglowek-bez-kadru--duze { grid-template-columns: 44% 1fr; }
   .naglowek-bez-kadru-tekst h1 { font-size: clamp(28px, 3.2vw, 40px); }
 }
+
+/* tytuł w nagłówku bocznym: skala zależna od okna, z zapasem na kolumnę */
+.naglowek-bez-kadru-tekst h1 { font-size: clamp(30px, 3.2vw, 50px); }
+
+/* nagłówek boczny: odstęp proporcjonalny do kolumny, nie do szerokości strony */
+.naglowek-bez-kadru-tekst {
+  padding: 0 48px 0 clamp(24px, 6vw, 88px) !important;
+}
+.naglowek-bez-kadru--lewo .naglowek-bez-kadru-tekst {
+  padding: 0 clamp(24px, 6vw, 88px) 0 48px !important;
+}
+@media (max-width: 900px) {
+  .naglowek-bez-kadru-tekst,
+  .naglowek-bez-kadru--lewo .naglowek-bez-kadru-tekst {
+    padding: 44px 24px 36px !important;
+  }
+}
