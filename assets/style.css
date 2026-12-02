@@ -1833,3 +1833,18 @@ h3 { font-size: 22px; }
 .duzy {
   font-weight: 500;
 }
+
+/* podkreślenie przy najechaniu na menu */
+.nav a:hover { border-bottom-color: var(--zloty); color: var(--atrament); }
+.jezyki a:hover { color: var(--atrament); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--zloty); }
+
+/* nagłówek boczny: tytuł musi mieścić się w kolumnie */
+.naglowek-bez-kadru { grid-template-columns: 1fr 50%; }
+.naglowek-bez-kadru--duze { grid-template-columns: 38% 1fr; }
+.naglowek-bez-kadru-tekst h1 { font-size: clamp(32px, 3.4vw, 52px); }
+
+@media (max-width: 1100px) {
+  .naglowek-bez-kadru,
+  .naglowek-bez-kadru--duze { grid-template-columns: 44% 1fr; }
+  .naglowek-bez-kadru-tekst h1 { font-size: clamp(28px, 3.2vw, 40px); }
+}
